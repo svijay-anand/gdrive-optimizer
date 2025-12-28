@@ -63,6 +63,7 @@ class DriveOptimizer:
 
         # Query cache for duplicates
         all_duplicates = self.cache.get_duplicates()
+        all_duplicates.sort(key=lambda group: group.get("count", 0), reverse=True)
 
         # Paginate results
         total = len(all_duplicates)
